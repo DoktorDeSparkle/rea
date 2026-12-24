@@ -1083,6 +1083,18 @@ tables, and aligned prologue/return opcode margins without opening a session.
 It also finds an ELF dynamic table left by `objcopy -O binary` from a PIE and
 reports the load base, dynamic symbols and relocations it implies.
 See [firmware CPU candidates](https://github.com/morluto/rea/blob/main/docs/guides/firmware/firmware-architecture-candidates.md).
+For a headerless PlayStation code image, such as a Metal Gear Solid stage overlay or
+`text.bin` from a PS-X EXE, start with `inspect_psx_overlay` (`rea inspect-psx-overlay PATH`):
+it infers the RAM address of offset 0 from call targets, lists the stage's class table,
+function starts with sizes and the calls that leave the image, and returns the
+`open_binary` arguments (`format: "raw-binary"`, `architecture: "mipsel"`, `base_address`,
+`entry_point`). Write its function starts to `REA_GHIDRA_SEED_FILE` before opening, since
+table-reached constructors are not found from the entry alone. To test a reading of one
+function, `emulate_psx_function` (`rea emulate-psx-function PATH --base-address HEX --function-address HEX`)
+interprets it with chosen `arguments`, `memory` and `call_returns` and reports return
+values, outside calls, stored bytes, uninitialized reads and a trace; outside calls are
+stubbed and GTE commands are not computed.
+See [PlayStation code overlays](https://github.com/morluto/rea/blob/main/docs/guides/firmware/psx-overlays.md).
 Also use `inspect_firmware_vector_table` (`rea inspect-firmware-vector-table PATH --architecture ARCH --base-address HEX`)
 to decode ARM M-profile exception/IRQ tables for the raw-image variant names
 (`armv6-m` through `armv8.1-m.main`)

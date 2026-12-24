@@ -2083,6 +2083,36 @@ export const PROVIDER_LIFECYCLE_COVERAGE: Readonly<
       ),
     ),
   ),
+  "rea-psx-overlay": inProcess(
+    covered(
+      test(
+        "tests/boundary/mcp/psxImageMcpCli.test.ts",
+        "executes inspect_psx_overlay with CLI and advertised MCP parity",
+      ),
+    ),
+    covered(
+      SHARED_INSPECTION_CANCEL_TEST,
+      test(
+        "tests/boundary/mcp/psxImageMcpCli.test.ts",
+        "returns typed resource and cancellation failures for PlayStation images",
+      ),
+    ),
+  ),
+  "rea-psx-function-emulation": inProcess(
+    covered(
+      test(
+        "tests/boundary/mcp/psxImageMcpCli.test.ts",
+        "executes emulate_psx_function with CLI and advertised MCP parity",
+      ),
+    ),
+    covered(
+      SHARED_INSPECTION_CANCEL_TEST,
+      test(
+        "tests/boundary/mcp/psxImageMcpCli.test.ts",
+        "returns typed resource and cancellation failures for PlayStation images",
+      ),
+    ),
+  ),
   rizin: {
     ownership: "process",
     stages: {

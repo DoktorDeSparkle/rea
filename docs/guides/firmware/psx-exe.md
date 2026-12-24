@@ -107,12 +107,17 @@ For example, a load address of `0x80010000` and an entry point of
 include that instruction. Obtain the complete executable if the capture
 ends before all four bytes.
 
-In a loader that accepts raw little-endian MIPS R3000A images, map `text.bin`
-at `text.address` and start at `initial_pc` if the instruction is present.
-Set GP to `initial_gp` when it is non-zero. REA's `raw-binary` does not admit MIPS,
-and the MIPS Ghidra lane admits ELF images, so REA does not disassemble
-this image. First-party PS1 analysis is discussed in
-[#4138](https://github.com/morluto/rea/issues/4138).
+Extract `text.bin` and open it as `raw-binary` with `architecture: "mipsel"`,
+`base_address` set to `text.address` and `entry_point` set to `initial_pc`:
+
+```bash
+rea function ./text.bin 0x80010080 --target-format raw-binary --architecture mipsel --base-address 0x80010000 --entry-point 0x80010080 --provider ghidra --json
+```
+
+The raw lane does not set GP, so `gp`-relative data references are not resolved
+to addresses; add `initial_gp` to the displacement by hand. Code that the game
+loads later at an address past the executable, such as a per-stage overlay, is
+a separate image: see [PlayStation code overlays](psx-overlays.md).
 
 ## Verification scope
 

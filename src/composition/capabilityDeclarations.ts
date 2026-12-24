@@ -41,6 +41,8 @@ import {
   ELF_NOTES_PROVIDER,
   ELF_UNWIND_RANGES_PROVIDER,
   FIRMWARE_ARCHITECTURE_CANDIDATES_PROVIDER,
+  PSX_FUNCTION_EMULATION_PROVIDER,
+  PSX_OVERLAY_PROVIDER,
   HARMONY_APPLICATION_PROVIDER,
   JAVASCRIPT_APPLICATION_PROVIDER,
   JAVASCRIPT_APPLICATION_WORKFLOW_PROVIDER,
@@ -535,6 +537,11 @@ export const CAPABILITY_DECLARATIONS = {
   firmwareArchitectureCandidates: singleOperation(
     FIRMWARE_ARCHITECTURE_CANDIDATES_PROVIDER,
     "inspect_firmware_architecture_candidates",
+  ),
+  psxOverlay: singleOperation(PSX_OVERLAY_PROVIDER, "inspect_psx_overlay"),
+  psxFunctionEmulation: singleOperation(
+    PSX_FUNCTION_EMULATION_PROVIDER,
+    "emulate_psx_function",
   ),
   pythonPyc: {
     providers: [

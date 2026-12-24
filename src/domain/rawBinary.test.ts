@@ -523,7 +523,7 @@ describe("raw-binary base address admission", () => {
       expect(
         admitRawBinary({
           architecture: "mipsel",
-          ...(entryPoint === undefined ? {} : { entryPoint }),
+          entryPoint,
           ...(baseAddress === undefined ? {} : { baseAddress }),
           fileBytes: 16,
         }),

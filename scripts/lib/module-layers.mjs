@@ -281,6 +281,7 @@ export const ENTRY_FILES = Object.freeze(
         "devicetree/DevicetreeProvider.ts",
         "espNvs/EspNvsProvider.ts",
         "mmio/FirmwareMmioProvider.ts",
+        "psx/PsxImageProvider.ts",
         "vectorTable/FirmwareVectorTableProvider.ts",
       ],
       flutter: ["FlutterBuildProvider.ts", "FlutterProviderIdentity.ts"],

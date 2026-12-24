@@ -132,6 +132,14 @@ import {
   inspectFirmwareArchitectureCandidatesInputSchema,
 } from "../../domain/firmware/firmwareArchitectureCandidates.js";
 import {
+  inspectPsxOverlayInputSchema,
+  psxOverlaySchema,
+} from "../../domain/psx/psxOverlay.js";
+import {
+  emulatePsxFunctionInputSchema,
+  psxFunctionEmulationSchema,
+} from "../../domain/psx/psxFunctionEmulation.js";
+import {
   firmwareVectorTableSchema,
   inspectFirmwareVectorTableInputSchema,
 } from "../../domain/firmware/firmwareVectorTable.js";
@@ -748,6 +756,54 @@ export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
         title:
           "Inspect CPU and load-base candidates for a headerless firmware dump",
         input: { path: "/artifacts/firmware.bin" },
+      },
+    ],
+  },
+  {
+    name: "inspect_psx_overlay",
+    availability: "standalone",
+    cli: true,
+    ...toolContractMetadata("inspect_psx_overlay", evidenceEffects),
+    kind: "native-provider",
+    description:
+      "Lay out a headerless PlayStation (PS1) code image, such as a per-stage overlay file or text.bin extracted from a PS-X EXE, without opening a disassembler session. Infers the RAM address of file offset 0 from jal targets that land on stack-frame prologues and reports the vote count beside the runner-up, or checks a caller-supplied base_address the same way. Reads the Metal Gear Solid stage character table at offset 0 (class id and constructor address per entry) when the bytes have that shape. Lists function starts with their evidence (call sites, prologue, table constructor), paged with functions_from, and the call targets that leave the image for the main executable or BIOS. Optionally disassembles MIPS R3000A instructions, including GTE operations, at listing_address. Returns the open_binary arguments (format raw-binary, architecture mipsel, base_address, entry_point) that open the same image for decompilation in Ghidra.",
+    inputSchema: inspectPsxOverlayInputSchema,
+    outputSchema: evidenceResultOf(psxOverlaySchema),
+    examples: [
+      {
+        title: "Find where a stage overlay loads and what it defines",
+        input: { path: "/artifacts/stage/s00a.bin" },
+      },
+      {
+        title: "Disassemble one function of an overlay at a known base",
+        input: {
+          path: "/artifacts/stage/s00a.bin",
+          base_address: "0x800c3208",
+          listing_address: "0x800c3250",
+          listing_instructions: 32,
+        },
+      },
+    ],
+  },
+  {
+    name: "emulate_psx_function",
+    availability: "standalone",
+    cli: true,
+    ...toolContractMetadata("emulate_psx_function", evidenceEffects),
+    kind: "native-provider",
+    description:
+      "Interpret one function of a headerless PlayStation (PS1) code image inside REA to see what it computes, without an emulator, BIOS or disc and without running target code on this computer. Maps the file at base_address, starts at function_address with the caller's a0 through a3, stack arguments, named registers and memory ranges, and steps MIPS R3000A instructions with delay slots until the function returns, traps, faults or reaches max_steps. Calls inside the image are followed; a call that leaves the image is recorded with its arguments and returns the value named in call_returns or 0. Reports v0 and v1, final registers, every call, bytes stored outside the stack, reads of memory nothing initialized, GTE and coprocessor 0 operations it does not compute, and a per-instruction trace with register and memory effects, windowed by trace_from_step and trace_instructions. Use inspect_psx_overlay first for base_address and function addresses.",
+    inputSchema: emulatePsxFunctionInputSchema,
+    outputSchema: evidenceResultOf(psxFunctionEmulationSchema),
+    examples: [
+      {
+        title: "Run an overlay function with two arguments",
+        input: {
+          path: "/artifacts/stage/s00a.bin",
+          base_address: "0x800c3208",
+          function_address: "0x800c3248",
+          arguments: ["0x2", "0x3"],
+        },
       },
     ],
   },

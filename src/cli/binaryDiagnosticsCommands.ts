@@ -684,6 +684,129 @@ export const registerBinaryDiagnosticsCommands = (
   registerContractCommand(
     cli,
     logger,
+    contract("inspect_psx_overlay"),
+    {
+      description:
+        "Find the load address, stage character table, functions and outside calls of a headerless PlayStation code image",
+      ...singleCallerPath,
+      fields: {
+        path: {
+          description:
+            "Local PlayStation overlay file or text.bin extracted from a PS-X EXE",
+        },
+        base_address: {
+          name: "base-address",
+          description:
+            "RAM address of file offset 0 (0x hex); omit to infer it from call targets",
+        },
+        max_file_bytes: {
+          name: "max-file-bytes",
+          description: "Whole-file admission ceiling in bytes",
+        },
+        max_functions: {
+          name: "max-functions",
+          description: "Function starts listed",
+        },
+        functions_from: {
+          name: "functions-from",
+          description: "Lowest function address to list (0x hex)",
+        },
+        max_external_targets: {
+          name: "max-external-targets",
+          description: "Outside call targets listed",
+        },
+        listing_address: {
+          name: "listing-address",
+          description: "Address to disassemble at (0x hex)",
+        },
+        listing_instructions: {
+          name: "listing-instructions",
+          description: "Instructions to disassemble",
+        },
+      },
+    },
+    inspectWithService(
+      async () =>
+        (
+          await import("../composition/binaryDiagnostics/psxImage.js")
+        ).createPsxOverlayService(),
+      "rea-psx-overlay",
+    ),
+  );
+  registerContractCommand(
+    cli,
+    logger,
+    contract("emulate_psx_function"),
+    {
+      description:
+        "Interpret one function of a headerless PlayStation code image and report its results, calls and memory effects",
+      ...singleCallerPath,
+      jsonText: ["registers", "memory", "call_returns"],
+      fields: {
+        path: {
+          description:
+            "Local PlayStation overlay file or text.bin extracted from a PS-X EXE",
+        },
+        base_address: {
+          name: "base-address",
+          description: "RAM address of file offset 0 (0x hex)",
+        },
+        function_address: {
+          name: "function-address",
+          description: "Address of the function's first instruction (0x hex)",
+        },
+        arguments: {
+          name: "argument",
+          description:
+            "Value for the next of a0 through a3 (0x hex, repeatable)",
+        },
+        stack_arguments: {
+          name: "stack-argument",
+          description:
+            "Value for the next stack argument from 16(sp) (0x hex, repeatable)",
+        },
+        registers: {
+          description:
+            'Initial registers as JSON, for example [{"name":"gp","value":"0x800b0000"}]',
+        },
+        memory: {
+          description:
+            'Initial memory as JSON, for example [{"address":"0x80180000","bytes_hex":"01000000"}]',
+        },
+        call_returns: {
+          name: "call-returns",
+          description:
+            'v0 after outside calls as JSON, for example [{"address":"0x80015000","value":"0x1"}]',
+        },
+        max_steps: {
+          name: "max-steps",
+          description: "Instructions interpreted before stopping",
+        },
+        trace_instructions: {
+          name: "trace-instructions",
+          description: "Executed instructions listed with effects",
+        },
+        trace_from_step: {
+          name: "trace-from-step",
+          description: "First step listed in the trace",
+        },
+        max_file_bytes: {
+          name: "max-file-bytes",
+          description: "Whole-file admission ceiling in bytes",
+        },
+      },
+    },
+    inspectWithService(
+      async () =>
+        (
+          await import("../composition/binaryDiagnostics/psxImage.js")
+        ).createPsxFunctionEmulationService(),
+      "rea-psx-function-emulation",
+    ),
+  );
+  registerContractCommand(
+    cli,
+    logger,
     contract("inspect_firmware_vector_table"),
     {
       description: FIRMWARE_VECTOR_TABLE_DESCRIPTION,

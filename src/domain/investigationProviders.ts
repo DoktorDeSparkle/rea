@@ -261,6 +261,18 @@ export const FIRMWARE_ARCHITECTURE_CANDIDATES_PROVIDER = Object.freeze({
   version: "1",
 } as const);
 
+export const PSX_OVERLAY_PROVIDER = Object.freeze({
+  id: "rea-psx-overlay",
+  name: "REA PlayStation overlay inspector",
+  version: "1",
+} as const);
+
+export const PSX_FUNCTION_EMULATION_PROVIDER = Object.freeze({
+  id: "rea-psx-function-emulation",
+  name: "REA PlayStation function interpreter",
+  version: "1",
+} as const);
+
 export const FIRMWARE_MMIO_PROVIDER = Object.freeze({
   id: "rea-firmware-mmio",
   name: "REA firmware MMIO access disassembler",
