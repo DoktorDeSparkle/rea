@@ -86,6 +86,12 @@ export const ghidraRawBinaryLanguage = (
         compilerSpecId: "default",
         defaultAddressSpace: "ram",
       };
+    case "mipsel":
+      return {
+        languageId: "MIPS:LE:32:default",
+        compilerSpecId: "default",
+        defaultAddressSpace: "ram",
+      };
     case "x86":
       return {
         languageId: "x86:LE:32:default",
@@ -114,7 +120,7 @@ export const ghidraRawBinaryLanguage = (
 };
 
 const GENERIC_RAW_LANGUAGES =
-  "Little-endian generic Ghidra languages are used for x86, x86_64, arm, arm64, and NMOS 6502; m68k uses the big-endian 68000 default language, which decodes the 68040 superset; 8051 uses the big-endian 16-bit MCS-51 default language with CODE as its default space. Big-endian ARM, the 65C02 and 65816, separate 68020, 68030, CPU32 or ColdFire languages, and the 80251, 80390, MX51 and CIP-51 variants are not offered. ARM M-profile code needs architecture_variant, which names only ARM M profiles.";
+  "Little-endian generic Ghidra languages are used for x86, x86_64, arm, arm64, and NMOS 6502; m68k uses the big-endian 68000 default language, which decodes the 68040 superset; 8051 uses the big-endian 16-bit MCS-51 default language with CODE as its default space; mipsel uses the little-endian 32-bit MIPS default language, which decodes the MIPS32 superset of the R3000A and names PlayStation GTE operations as generic coprocessor 2 instructions. Big-endian MIPS, MIPS16, microMIPS, big-endian ARM, the 65C02 and 65816, separate 68020, 68030, CPU32 or ColdFire languages, and the 80251, 80390, MX51 and CIP-51 variants are not offered. ARM M-profile code needs architecture_variant, which names only ARM M profiles.";
 
 export const ghidraRawBinaryLimitations = (
   load: RawBinaryLoad,

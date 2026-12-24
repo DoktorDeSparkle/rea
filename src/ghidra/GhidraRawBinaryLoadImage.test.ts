@@ -33,6 +33,13 @@ describe("raw-binary Ghidra language binding", () => {
       defaultAddressSpace: "ram",
     });
   });
+  it("maps mipsel to the little-endian 32-bit MIPS default language", () => {
+    expect(ghidraRawBinaryLanguage("mipsel")).toEqual({
+      languageId: "MIPS:LE:32:default",
+      compilerSpecId: "default",
+      defaultAddressSpace: "ram",
+    });
+  });
   it("maps 8051 to the big-endian MCS-51 language in the CODE space", () => {
     expect(ghidraRawBinaryLanguage("8051")).toEqual({
       languageId: "8051:BE:16:default",
