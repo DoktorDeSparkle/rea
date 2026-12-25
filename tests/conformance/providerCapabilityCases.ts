@@ -82,6 +82,10 @@ export const PROVIDER_CAPABILITY_CONFORMANCE: Readonly<
   firmwareArchitectureCandidates: {
     cases: ["tests/boundary/mcp/firmwareArchitectureCandidatesMcpCli.test.ts"],
   },
+  psxOverlay: { cases: ["tests/boundary/mcp/psxImageMcpCli.test.ts"] },
+  psxFunctionEmulation: {
+    cases: ["tests/boundary/mcp/psxImageMcpCli.test.ts"],
+  },
   firmwareMmio: {
     cases: [
       "tests/boundary/mcp/firmwareMmioLiteralPoolMcpCli.test.ts",

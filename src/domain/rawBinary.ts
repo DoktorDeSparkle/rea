@@ -30,6 +30,7 @@ export const BINARY_ARCHITECTURES = [
   "6502",
   "m68k",
   "8051",
+  "mipsel",
 ] as const satisfies readonly BinaryArchitecture[];
 
 const RAW_BINARY_ARCHITECTURE_LIST = new Intl.ListFormat("en", {
@@ -179,7 +180,8 @@ const addressWidth = (architecture: BinaryArchitecture): bigint =>
     ? 0xffffn
     : architecture === "x86" ||
         architecture === "arm" ||
-        architecture === "m68k"
+        architecture === "m68k" ||
+        architecture === "mipsel"
       ? 0xffffffffn
       : 0xffffffffffffffffn;
 
@@ -278,7 +280,9 @@ export const admitRawBinary = (input: {
         );
       }
     } else if (
-      (architecture.data === "arm" || architecture.data === "arm64") &&
+      (architecture.data === "arm" ||
+        architecture.data === "arm64" ||
+        architecture.data === "mipsel") &&
       entry.value % 4n !== 0n
     )
       return selectionRejected(
@@ -462,11 +466,13 @@ export const rawBinaryVariantSelectionIssue = (input: {
     };
   if (
     input.baseAddress !== undefined &&
-    input.architectureVariant === undefined
+    input.architectureVariant === undefined &&
+    input.architecture !== "mipsel"
   )
     return {
       field: "base_address",
-      message: "base_address applies only with architecture_variant",
+      message:
+        "base_address applies only with architecture_variant or architecture mipsel",
     };
   if (input.entryPoint !== undefined)
     return input.vectorTableAddress === undefined
@@ -488,7 +494,7 @@ export const rawBinaryVariantSelectionIssue = (input: {
     : {
         field: "entry_point",
         message:
-          "entry_point may be omitted only with architecture_variant and base_address; Reset is then read from the vector table",
+          "entry_point may be omitted only with architecture_variant and base_address; Reset is then read from the vector table. A mipsel base_address needs entry_point, the address of one function inside the image",
       };
 };
 

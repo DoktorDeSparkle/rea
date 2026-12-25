@@ -584,6 +584,18 @@ export const buildRawBinarySuggestion = (options: {
     };
   }
 
+  if (cpuFamily === "mips" && byteOrder === "little" && wordSize === 32)
+    return {
+      admitted_today: true,
+      open_binary_arguments: {
+        format: "raw-binary",
+        architecture: "mipsel",
+        entry_point_required: true,
+      },
+      rizin_decoder_hint: rizinHint,
+      note: "open_binary admits little-endian 32-bit MIPS as raw-binary mipsel when caller supplies entry_point, and base_address when file offset 0 is not the entry. For a PlayStation overlay or PS-X EXE text image, inspect_psx_overlay proposes both.",
+    };
+
   return {
     admitted_today: false,
     open_binary_arguments: null,

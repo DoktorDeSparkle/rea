@@ -16,6 +16,8 @@ import type { ElfDependenciesService } from "../application/binaryDiagnostics/El
 import type { ElfNotesService } from "../application/binaryDiagnostics/ElfNotesService.js";
 import type { ElfUnwindRangesService } from "../application/binaryDiagnostics/ElfUnwindRangesService.js";
 import type { FirmwareArchitectureCandidatesService } from "../application/binaryDiagnostics/FirmwareArchitectureCandidatesService.js";
+import type { PsxFunctionEmulationService } from "../application/binaryDiagnostics/PsxFunctionEmulationService.js";
+import type { PsxOverlayService } from "../application/binaryDiagnostics/PsxOverlayService.js";
 import type { KernelBuildConfigService } from "../application/binaryDiagnostics/KernelBuildConfigService.js";
 import type { KernelModuleService } from "../application/binaryDiagnostics/KernelModuleService.js";
 import type { LabviewArtifactService } from "../application/labview/LabviewArtifactService.js";
@@ -207,6 +209,18 @@ export const OFFLINE_INSPECTION_TOOL_BINDINGS = {
       run: (input, options) => service.inspect(input, options),
     },
   })) satisfies Bind<FirmwareArchitectureCandidatesService>,
+  psxOverlay: ((service) => ({
+    inspect_psx_overlay: {
+      admission: "application",
+      run: (input, options) => service.inspect(input, options),
+    },
+  })) satisfies Bind<PsxOverlayService>,
+  psxFunctionEmulation: ((service) => ({
+    emulate_psx_function: {
+      admission: "application",
+      run: (input, options) => service.inspect(input, options),
+    },
+  })) satisfies Bind<PsxFunctionEmulationService>,
   recordedCrash: ((service) => ({
     inspect_recorded_crash: {
       admission: "application",

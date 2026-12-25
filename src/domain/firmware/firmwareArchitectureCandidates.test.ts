@@ -487,6 +487,31 @@ describe("scanFirmwareArchitectureCandidates instruction census and controls", (
     });
   });
 
+  it("maps little-endian 32-bit MIPS to raw-binary mipsel and no other MIPS", () => {
+    expect(
+      buildRawBinarySuggestion({
+        cpuFamily: "mips",
+        byteOrder: "little",
+        wordSize: 32,
+      }),
+    ).toMatchObject({
+      admitted_today: true,
+      open_binary_arguments: {
+        format: "raw-binary",
+        architecture: "mipsel",
+        entry_point_required: true,
+      },
+    });
+    for (const [byteOrder, wordSize] of [
+      ["big", 32],
+      ["little", "unknown"],
+      ["little", 64],
+    ] as const)
+      expect(
+        buildRawBinarySuggestion({ cpuFamily: "mips", byteOrder, wordSize }),
+      ).toMatchObject({ admitted_today: false, open_binary_arguments: null });
+  });
+
   it("keeps census margins non-negative when an unqualified single-opcode run has more raw hits than a qualified profile", async () => {
     const blob = Buffer.alloc(128, 0);
     for (let i = 0; i < 20; i += 1) {

@@ -108,6 +108,10 @@ import { createPeResourcesService } from "./binaryDiagnostics/peResources.js";
 import { createUniffiLibraryService } from "./binaryDiagnostics/uniffiLibrary.js";
 import { createWindowsShortcutService } from "./binaryDiagnostics/windowsShortcut.js";
 import { createFirmwareArchitectureCandidatesService } from "./binaryDiagnostics/firmwareArchitectureCandidates.js";
+import {
+  createPsxFunctionEmulationService,
+  createPsxOverlayService,
+} from "./binaryDiagnostics/psxImage.js";
 import { createRecordedCrashService } from "./binaryDiagnostics/recordedCrash.js";
 import { createBinaryLayoutService } from "./binaryDiagnostics/binaryLayout.js";
 import { createDevicetreeService } from "./binaryDiagnostics/devicetree.js";
@@ -462,6 +466,8 @@ const modules = {
   firmwareArchitectureCandidates: service(() =>
     createFirmwareArchitectureCandidatesService(),
   ),
+  psxOverlay: service(() => createPsxOverlayService()),
+  psxFunctionEmulation: service(() => createPsxFunctionEmulationService()),
   electronFuses: service(
     ({ options }) => options.electronFuses ?? createElectronFuseService(),
   ),

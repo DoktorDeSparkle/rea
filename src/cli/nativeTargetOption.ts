@@ -9,7 +9,7 @@ const NATIVE_OPEN_HELP = {
   entryPoint:
     "Caller-supplied code entry address (0xhex), also the load address without --base-address; required with --target-format raw-binary unless --architecture-variant is given, optional with gamecube-dol (must equal the DOL header entry)",
   baseAddress:
-    "Address of raw file offset 0 (0xhex), separate from --entry-point; only with --architecture-variant",
+    "Address of raw file offset 0 (0xhex), separate from --entry-point; only with --architecture-variant or --architecture mipsel",
   architectureVariant:
     "ARM M-profile variant of a raw image, decoded in Thumb state; requires --architecture arm and --base-address",
   vectorTableAddress:

@@ -357,7 +357,7 @@ describe("raw-binary admission results", () => {
   // after raw 8051 joined the refusal's family list (substituting the old
   // list back reproduces ccc75843c2abfca5…).
   const ADMISSION_GRID_SHA256 =
-    "d29b0575d17a09ac26c2fde9cb35bf7513c5825b20ffd20c220656128f5d9486";
+    "a83ac4136735e8c1a2ff39f0e16a997c7e08a1c2828c3a2e9cda6fbff6a884a3";
   const PAIRING_GRID_SHA256 =
     "a26d5c49eefdc641524c0f031351778c00c1d367022ffaf40514560507ad9bbb";
   const architectures = [
@@ -470,6 +470,69 @@ describe("raw-binary base address admission", () => {
           reason: stating("base_address", "architecture_variant"),
           constraint: "load_selection_rejected",
           field: "base_address",
+        },
+      });
+    },
+  );
+  it("maps a mipsel image at a base apart from its entry without a variant", () => {
+    const result = admitRawBinary({
+      architecture: "mipsel",
+      baseAddress: "0x800C3208",
+      entryPoint: "0x800c3210",
+      fileBytes: 16,
+    });
+    expect(result).toEqual({
+      ok: true,
+      value: {
+        architecture: "mipsel",
+        load: {
+          baseAddress: "0x800c3208",
+          entryPoint: "0x800c3210",
+          entrySource: { kind: "caller" },
+        },
+      },
+    });
+    if (!result.ok || "admit" in result.value)
+      throw new Error("expected an admitted load");
+    expect(isLegacyRawLoad(result.value.load)).toBe(false);
+    expect(rawLoadIdentity(result.value.load)).toEqual({
+      version: 1,
+      base_address: "0x800c3208",
+      entries: [{ address: "0x800c3210", role: "entry", basis: "caller" }],
+    });
+  });
+  it("keeps a mipsel load at its entry on the earlier identity", () => {
+    const result = admitRawBinary({
+      architecture: "mipsel",
+      entryPoint: "0x80010000",
+      fileBytes: 8,
+    });
+    if (!result.ok || "admit" in result.value)
+      throw new Error("expected an admitted load");
+    expect(isLegacyRawLoad(result.value.load)).toBe(true);
+  });
+  it.each([
+    ["0x800c320a", undefined, "entry_point", "4-byte aligned"],
+    ["0x800c3218", "0x800c3208", "entry_point", "0x800c3208..0x800c3217"],
+    ["0x800c3204", "0x800c3208", "entry_point", "0x800c3208..0x800c3217"],
+    ["0xfffffffc", undefined, "entry_point", "address width"],
+    [undefined, "0x800c3208", "entry_point", "entry_point"],
+  ])(
+    "refuses mipsel entry %s with base %s",
+    (entryPoint, baseAddress, field, fact) => {
+      expect(
+        admitRawBinary({
+          architecture: "mipsel",
+          entryPoint,
+          ...(baseAddress === undefined ? {} : { baseAddress }),
+          fileBytes: 16,
+        }),
+      ).toEqual({
+        ok: false,
+        error: {
+          reason: stating(fact),
+          constraint: "load_selection_rejected",
+          field,
         },
       });
     },

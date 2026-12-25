@@ -45,6 +45,7 @@ const LEGACY_RAW_LOADS = [
   ["arm64", "0x80000"],
   ["m68k", "0x1000"],
   ["8051", "0x0"],
+  ["mipsel", "0x80010000"],
 ] as const;
 
 const RAW_LOAD_KEYS = ["raw_load", "entry_context", "processor_labels"];

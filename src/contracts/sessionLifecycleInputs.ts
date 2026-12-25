@@ -77,7 +77,7 @@ export const openBinaryInputSchema = z
     base_address: rawBinaryBaseAddressSchema
       .optional()
       .describe(
-        "Address of raw file offset 0 (0xhex), separate from entry_point. Only with architecture_variant.",
+        "Address of raw file offset 0 (0xhex), separate from entry_point. Only with architecture_variant or architecture mipsel.",
       ),
     architecture_variant: architectureVariantSchema
       .optional()
